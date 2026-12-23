@@ -3,6 +3,8 @@
 import { useState, useTransition } from "react";
 import { decodeXdrAction } from "@/lib/actions";
 import type { XdrDecodeResult } from "@/lib/xdr";
+import { decodedXdrToPlainText } from "@/lib/xdr/plain-text";
+import CopyButton from "./CopyButton";
 
 type DecodeState = XdrDecodeResult | { error: string } | null;
 
@@ -89,11 +91,18 @@ export default function XdrDecoder({ initialInput = "", initialResult = null }: 
             <p className="text-prism-red text-sm">{result.error}</p>
           ) : (
             <div className="rounded-xl border border-prism-border bg-prism-surface p-5">
-              <div className="flex items-center gap-3 mb-4">
+              <div className="flex flex-wrap items-center gap-3 mb-4">
                 <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-prism-green/20 text-prism-green">
                   {result.type}
                 </span>
                 <span className="text-xs text-prism-muted">detected type</span>
+                <span className="ml-auto">
+                  <CopyButton
+                    value={decodedXdrToPlainText(result)}
+                    what="decoded XDR as plain text"
+                    text="Copy as plain text"
+                  />
+                </span>
               </div>
               {result.partial ? (
                 <p className="text-xs text-prism-red">
@@ -103,7 +112,7 @@ export default function XdrDecoder({ initialInput = "", initialResult = null }: 
               ) : (
                 <dl className="space-y-3">
                   {result.fields.map((field) => (
-                    <div key={field.label} className="grid grid-cols-[10rem_1fr] gap-3 items-start">
+                    <div key={field.label} className="grid grid-cols-[7rem_1fr] sm:grid-cols-[10rem_1fr] gap-3 items-start">
                       <dt className="text-xs text-prism-muted">{field.label}</dt>
                       <dd className="text-xs font-mono break-all whitespace-pre-wrap">{field.value}</dd>
                     </div>

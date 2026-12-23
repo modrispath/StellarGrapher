@@ -49,7 +49,7 @@ export default function CopyButton({ value, what, text = "Copy" }: Props) {
       type="button"
       onClick={handleCopy}
       aria-label={label}
-      className="shrink-0 text-xs border border-prism-border rounded px-2 py-0.5 text-prism-muted hover:text-prism-strong hover:border-prism-accent transition"
+      className="shrink-0 text-xs border border-prism-border rounded px-2 py-0.5 text-prism-muted hover:text-prism-strong hover:border-prism-accent transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-prism-accent"
     >
       {status === "copied" ? "Copied" : status === "failed" ? "Select to copy" : text}
     </button>

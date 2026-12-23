@@ -86,3 +86,27 @@ test("reports an error for invalid input", async ({ page }) => {
   await expect(page.getByText(/Not valid XDR of a type Prism recognizes/)).toBeVisible();
   await expect(page.getByText("detected type")).toHaveCount(0);
 });
+
+test("copies the decoded output as plain text", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/xdr");
+  await page.getByRole("textbox").fill(scValXdr);
+  await page.getByRole("button", { name: "Decode" }).click();
+
+  const copy = page.getByRole("button", { name: "Copy decoded XDR as plain text" });
+  await expect(copy).toBeVisible();
+  await copy.click();
+  await expect(page.getByRole("button", { name: "decoded XDR as plain text copied" })).toBeVisible();
+
+  const clipboard = await page.evaluate(() => navigator.clipboard.readText());
+  expect(clipboard).toContain("Type: ScVal\nScVal type: scvU32\nValue:");
+});
+
+test("keeps the plain-text copy option reachable on a narrow screen", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto("/xdr");
+  await page.getByRole("textbox").fill(scValXdr);
+  await page.getByRole("button", { name: "Decode" }).click();
+
+  await expect(page.getByRole("button", { name: "Copy decoded XDR as plain text" })).toBeVisible();
+});

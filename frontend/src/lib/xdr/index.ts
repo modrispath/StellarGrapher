@@ -8,6 +8,7 @@ export type { ParsedFunctionSpec, EventParamSpec, ParsedEventSpec, ParsedTypeDef
 export { decodeInvocations, decodeInvocation, getResourceUsage } from "./invocation";
 export { sorobanOperationTypes } from "./operation-types";
 export { identifyXdr, base64FromQueryParam, decodeAnyXdr } from "./identify";
+export { decodedXdrToPlainText } from "./plain-text";
 export type { XdrTypeName, XdrField, XdrDecodeResult } from "./identify";
 export { decodeTransactionFailure } from "./failure";
 export type { TransactionFailure, TransactionFailureResult } from "./failure";
